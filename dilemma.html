@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎄 Kerstdilemma's 🎄</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:20px;
+    min-height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(180deg,#0b4d2c,#1c7a4d);
+    color:white;
+    overflow-x:hidden;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+    font-size:2.2rem;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:25px;
+    opacity:.9;
+    line-height:1.5;
+}
+
+.card{
+    background:white;
+    color:#222;
+    border-radius:24px;
+    padding:28px;
+    box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+.option{
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+}
+
+.optionA{
+    background:#f7fff8;
+    border-left:8px solid #2e7d32;
+}
+
+.optionB{
+    background:#fff8f1;
+    border-left:8px solid #f57c00;
+}
+
+.label{
+    font-size:1.4rem;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.text{
+    font-size:1.25rem;
+    line-height:1.6;
+}
+
+button{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:16px;
+    font-size:1.2rem;
+    font-weight:bold;
+    cursor:pointer;
+    background:#1565c0;
+    color:white;
+    transition:.2s;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+.counter{
+    text-align:center;
+    margin-top:18px;
+    font-size:1.1rem;
+    font-weight:bold;
+}
+
+.finish{
+    text-align:center;
+    font-size:1.4rem;
+}
+
+.finish button{
+    margin-top:20px;
+}
+
+.snowflake{
+    position:fixed;
+    top:-20px;
+    color:white;
+    opacity:.7;
+    pointer-events:none;
+    animation:snow linear infinite;
+}
+
+@keyframes snow{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1 id="title">🎄 Kerstdilemma's 🎄</h1>
+
+<div class="subtitle">
+Geen goed of fout.<br>
+Kies wat het minst erg is en verdedig je keuze 😄
+</div>
+
+<div class="card">
+
+<div id="content">
+
+<div class="option optionA">
+<div id="labelA" class="label"></div>
+<div id="optionA" class="text"></div>
+</div>
+
+<div class="option optionB">
+<div id="labelB" class="label"></div>
+<div id="optionB" class="text"></div>
+</div>
+
+<button onclick="nextDilemma()">
+🎲 Nieuw dilemma
+</button>
+
+</div>
+
+</div>
+
+<div class="counter" id="counter"></div>
+
+</div>
+
+<script>
+
+const optionIcons = [
+["🎅","🦌"],
+["🎄","⭐"],
+["🍪","🍩"],
+["☕","🍫"],
+["🎁","🔔"],
+["❄️","🔥"],
+["🛷","⛸️"],
+["🥂","🍾"],
+["🍷","🧀"],
+["🎶","🎤"],
+["🧤","🧣"],
+["🌟","🎀"]
+];
+
+const dilemmas = [
+
+{
+a:"De hele maand december ongevraagd foute kerstmuziek op kantoor.",
+b:"Elke dag een bord winterse erwtensoep als lunch in plaats van je normale lunch."
+},
+
+{
+a:"Je kerstboom al opzetten op 1 november (met volle decoratie).",
+b:"Pas op 24 december om 18:00 uur in paniek een mini-boompje optuigen."
+},
+
+{
+a:"Al je kerstcadeautjes inpakken in oude kranten of toiletpapier omdat je het inpakpapier vergeten bent.",
+b:"Per ongeluk een heel duur kerstcadeau van een familielid direct doorgeven aan de kringloop."
+},
+
+{
+a:"Vijf dagen lang verplicht gourmetten met de hele (schoon)familie inclusief ruziënde tantes.",
+b:"In je eentje op kerstavond naar een trieste romantische kerstfilm kijken met een bak ijs."
+},
+
+{
+a:"Altijd een liedje in je hoofd hebben dat klinkt als Last Christmas van Wham! voor de rest van je leven.",
+b:"Naar een belangrijk overleg in een foute kersttrui met lichtjes omdat je dacht dat het mocht."
+},
+
+{
+a:"Kerstavond vieren in een tropisch strandresort van 35 graden zonder kerstgevoel.",
+b:"Vast komen te zitten in een sneeuwstorm met je schoonfamilie in een blokhut in de bergen."
+},
+
+{
+a:"Die Hard is officieel de allerbeste kerstfilm ooit gemaakt.",
+b:"Echte kerstfilms mogen alleen gaan over sneeuw, romantiek en pratende rendieren."
+},
+
+{
+a:"Twee uur lang in een overvolle winkelstraat zoeken naar het perfecte last-minute kerstcadeau.",
+b:"Zes keer achter elkaar dezelfde kerstcommercial op televisie moeten uitzitten."
+},
+
+{
+a:"De kalkoen (of het vegetarische kersthoofdgerecht) volledig laten aanbranden waar iedereen bij zit.",
+b:"Per ongeluk een heel duur kerstcadeau van een collega op kantoor laten vallen en stukmaken."
+},
+
+{
+a:"Drie dagen lang alleen maar overgebleven kerstkransjes en kerststol als maaltijd eten.",
+b:"Tijdens het kerstdiner ontdekken dat al het eten glutenvrij, zoutloos én suikervrij is bereid."
+},
+
+{
+a:"Glühwein drinken die veel te zoet en lauw is uit een plastic wegwerpbekertje.",
+b:"Alcoholvrije champagne moeten drinken tijdens elke kersttoast."
+},
+
+{
+a:"Per ongeluk je kerstborrel-berichtje met een niet-politiek-correcte opmerking over een collega in de algemene Teams-chat sturen.",
+b:"Tijdens de online kerst-Teamsvergadering vergeten dat je camera én microfoon aanstaan terwijl je hardop luidkeels meezingt met Wham!."
+},
+
+{
+a:"Secret Santa doen met een budget van 5 euro en proberen daar iets fatsoenlijks voor te vinden.",
+b:"Het hele jaar geheimhouden dat jij degene was die de lelijkste prullaria-mok heeft gekocht."
+},
+
+{
+a:"Elk jaar opnieuw All You Need Is Love kijken terwijl je stiekem hoopt dat het vroeg afgelopen is.",
+b:"Drie uur lang verplicht luisteren naar een kerstkoor dat vals zingt in de vrieskou."
+},
+
+{
+a:"Een kerstboom hebben die zo scheef is dat je er drie rollen touw en een halve kilo kerstballen tegenaan moet gooien om hem recht te krijgen.",
+b:"Een volledig kunststof, spierwitte kerstboom in je woonkamer zetten die eruitziet alsof hij van plastic speelgoed is gemaakt."
+},
+
+{
+a:"Tijdens de kerstdagen uitsluitend kerstkransjes eten.",
+b:"Tijdens de kerstdagen uitsluitend oliebollen eten."
+},
+
+{
+a:"De hele kerstvakantie thuiswerken.",
+b:"De hele kerstvakantie op kantoor werken tussen de lege bureaus."
+},
+
+{
+a:"Nooit meer een overvolle mailbox na je vakantie.",
+b:"Nooit meer een overvolle decembermaand."
+},
+
+{
+a:"Iedereen ziet jouw Spotify Wrapped.",
+b:"Iedereen ziet jouw totaal aantal gegeten calorieën tijdens de kerstdagen."
+},
+
+{
+a:"Per ongeluk je scherm delen terwijl je kerstcadeaus online aan het shoppen bent.",
+b:"Per ongeluk unmuten in een overleg met heel IZT terwijl je de uithaal van All I Want For Christmas probeert."
+},
+
+{
+a:"Per ongeluk je partner meenemen naar de kerstborrel omdat je dacht dat het +1 was.",
+b:"De hele avond denken dat een collega een grap maakt terwijl die bloedserieus is."
+}
+
+];
+
+let deck = [];
+let current = 0;
+
+function shuffle(array){
+
+    let arr = [...array];
+
+    for(let i = arr.length-1; i > 0; i--){
+
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
+
+        [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+
+    return arr;
+}
+
+function setRandomIcons(){
+
+    const pair =
+        optionIcons[
+            Math.floor(
+                Math.random() *
+                optionIcons.length
+            )
+        ];
+
+    document.getElementById("labelA").innerHTML =
+        `${pair[0]} Optie A`;
+
+    document.getElementById("labelB").innerHTML =
+        `${pair[1]} Optie B`;
+
+    document.getElementById("title").textContent =
+        `${pair[0]} Kerstdilemma ${pair[1]}`;
+}
+
+function startGame(){
+
+    deck = shuffle(dilemmas);
+    current = 0;
+
+    nextDilemma();
+}
+
+function nextDilemma(){
+
+    if(current >= deck.length){
+
+        document.getElementById("content").innerHTML = `
+        <div class="finish">
+            🎄 Alle dilemma's zijn geweest!<br><br>
+            Tijd voor een drankje, discussie of revanche 😄
+            <br><br>
+            <button onclick="startGame()">
+                🔄 Opnieuw schudden
+            </button>
+        </div>
+        `;
+
+        document.getElementById("counter").textContent = "";
+        return;
+    }
+
+    setRandomIcons();
+
+    const d = deck[current];
+
+    document.getElementById("optionA").textContent = d.a;
+    document.getElementById("optionB").textContent = d.b;
+
+    current++;
+
+    document.getElementById("counter").textContent =
+        `Dilemma ${current} van ${dilemmas.length}`;
+}
+
+function createSnow(){
+
+    const snow =
+        document.createElement("div");
+
+    snow.className = "snowflake";
+    snow.innerHTML = "❄";
+
+    snow.style.left =
+        Math.random()*100 + "vw";
+
+    snow.style.fontSize =
+        (10 + Math.random()*14) + "px";
+
+    snow.style.animationDuration =
+        (8 + Math.random()*8) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(()=>{
+        snow.remove();
+    },16000);
+}
+
+setInterval(createSnow,450);
+
+startGame();
+
+</script>
+
+</body>
+</html>
